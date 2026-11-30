@@ -9,6 +9,13 @@
 
     <div class="max-w-5xl">
 
+      @if (!billing.paymentsEnabled) {
+        <div class="mb-5 rounded-2xl border px-4 py-3 text-sm"
+             style="background: #fffbeb; border-color: #fde68a; color: #92400e;">
+          Las nuevas suscripciones están temporalmente desactivadas. Puedes consultar tu plan y administrar una suscripción existente.
+        </div>
+      }
+
       @if (notice()) {
         <div class="mb-5 flex items-start gap-2.5 rounded-2xl border px-4 py-3"
              style="background: #ecfdf5; border-color: #a7f3d0;">
@@ -79,7 +86,7 @@
             </div>
 
             <div class="mt-5 flex flex-wrap gap-3">
-              @if (sub.status === 'PENDING' && sub.initPoint) {
+              @if (billing.paymentsEnabled && sub.status === 'PENDING' && sub.initPoint) {
                 <button (click)="resumeCheckout()"
                         class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white transition-all hover:brightness-110 cursor-pointer"
                         style="background: #0C5A60;">
@@ -93,7 +100,7 @@
                   {{ cancelling() ? 'Cancelando…' : 'Cancelar renovación' }}
                 </button>
               }
-              @if (acc.premium && sub.status === 'CANCELLED') {
+              @if (billing.paymentsEnabled && acc.premium && sub.status === 'CANCELLED') {
                 <button (click)="openCheckout()" [disabled]="startingPlan() !== null"
                         class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white transition-all hover:brightness-110 cursor-pointer disabled:opacity-60"
                         style="background: #0C5A60;">
@@ -141,7 +148,7 @@
           <p class="text-3xl font-black mt-1 relative">
             {{ formatCop(premiumPrice()) }}<span class="text-sm font-semibold text-white/60"> /mes</span>
           </p>
-          <p class="text-sm text-white/70 mt-2 relative">Cobro mensual automático con Mercado Pago. Cancela cuando quieras.</p>
+          <p class="text-sm text-white/70 mt-2 relative">Acceso a herramientas avanzadas y más recursos para estudiar.</p>
 
           @if (premiumPlan(); as premium) {
             <ul class="mt-5 space-y-2.5 flex-1 relative">
@@ -162,15 +169,20 @@
                     style="background: #F4B960; color: #021C22;">
                 Ya eres Premium
               </span>
-            } @else {
+            } @else if (billing.paymentsEnabled) {
               <button (click)="openCheckout()" [disabled]="startingPlan() !== null"
                       class="w-full px-5 py-2.5 rounded-xl text-sm font-bold transition-all hover:brightness-110 cursor-pointer disabled:opacity-60"
                       style="background: #F4B960; color: #021C22;">
                 {{ startingPlan() ? 'Abriendo el pago…' : 'Ser Premium' }}
               </button>
               <p class="text-[11px] text-white/50 text-center mt-2">
-                Te llevaremos al checkout seguro de Mercado Pago.
+                Activa Premium para ampliar tus herramientas de estudio.
               </p>
+            } @else {
+              <span class="block text-center px-5 py-2.5 rounded-xl text-sm font-bold"
+                    style="background: rgba(255,255,255,0.12); color: white;">
+                Suscripciones temporalmente desactivadas
+              </span>
             }
           </div>
         </div>

@@ -62,6 +62,7 @@ export class PremiumComponent implements OnInit {
   }
 
   openCheckout(): void {
+    if (!this.billing.paymentsEnabled) return;
     this.error.set(null);
     this.notice.set(null);
     this.startingPlan.set('PREMIUM');
@@ -83,6 +84,7 @@ export class PremiumComponent implements OnInit {
   }
 
   resumeCheckout(): void {
+    if (!this.billing.paymentsEnabled) return;
     const initPoint = this.billing.account()?.subscription?.initPoint;
     if (initPoint) window.location.href = initPoint;
   }

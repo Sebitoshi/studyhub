@@ -46,6 +46,9 @@ export class BillingService {
   private http = inject(HttpClient);
   private apiUrl = 'https://study-hub-backend-sigma.vercel.app/billing';
 
+  /** Apaga temporalmente el alta de pagos; activar al reanudar la pasarela. */
+  readonly paymentsEnabled = false;
+
   /** Último estado conocido de la cuenta (plan, suscripción y créditos del día). */
   readonly account = signal<BillingAccount | null>(null);
   readonly plans = signal<BillingPlan[]>([]);
